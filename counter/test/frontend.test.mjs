@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { webcrypto } from "node:crypto";
 import vm from "node:vm";
 
-const source = readFileSync(new URL("../../index.html", import.meta.url), "utf8").match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+const source = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
 function page({ api = "", cached, fetchImpl, storageBlocked = false, legacyCrypto = false }) {
@@ -50,7 +51,9 @@ test("publication counts, author order and roles stay consistent when switching 
     assert.equal(result.node("heroPaperCount").textContent, papers.length);
     assert.equal(result.node("publicationCount").textContent, `${papers.length} entries`);
     const english = result.node("publicationList").innerHTML;
-    const titles = Array.from(english.matchAll(/<p class="paper-title">(?:<a [^>]*>)?([^<]+)/g), (match) => match[1]);
+    assert.match(html, /<ol class="paper-list" id="publicationList">/);
+    assert.equal(Array.from(english.matchAll(/<li class="paper">/g)).length, papers.length);
+    const titles = Array.from(english.matchAll(/<cite class="paper-title">(?:<a [^>]*>)?([^<]+)/g), (match) => match[1]);
     assert.deepEqual(titles, sorted.map((paper) => paper.enTitle || paper.title));
     assert.match(english, /Co-first author/);
     assert.match(english, /Corresponding author/);
@@ -62,6 +65,14 @@ test("publication counts, author order and roles stay consistent when switching 
     assert.match(chinese, /通信作者/);
     assert.match(chinese, /除导师外第一作者/);
     assert.match(chinese, /基于 Fourier-MLP/);
+
+    const items = chinese.split("</li>");
+    const crossSection = items.find((item) => item.includes("2026354"));
+    assert.match(crossSection, /郭景瑞、<strong class="highlight-name">熊玉<\/strong><span class="paper-role">（通信作者）<\/span>、吴自华、朱玥琪/);
+    assert.match(crossSection, /《现代雷达》，2026 年 11 月 16 日网络首发/);
+    const highOrder = items.find((item) => item.includes("High-Order Convergence for Faceted Particles"));
+    assert.match(highOrder, /arXiv:2606\.21063；在审/);
+    assert.doesNotMatch(highOrder, /现代雷达/);
 });
 
 test("owned totals include history once; retries reuse identifiers and language does not recount", async () => {

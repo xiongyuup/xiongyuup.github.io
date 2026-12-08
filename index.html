@@ -118,7 +118,7 @@
         }
 
         .visitor-counter {
-            position: fixed;
+            position: absolute;
             top: 68px;
             right: 18px;
             z-index: 30;
@@ -494,7 +494,6 @@
         }
 
         .panel,
-        .paper,
         .project,
         .skill {
             border: 1px solid var(--line);
@@ -566,116 +565,61 @@
             color: var(--muted);
         }
 
-        .paper-toolbar {
+        .publications-head {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 16px;
+            align-items: baseline;
+            gap: 6px 16px;
+            margin-bottom: 14px;
         }
 
-        .paper-toolbar span {
-            display: inline-flex;
-            min-height: 30px;
-            align-items: center;
-            padding: 0 10px;
-            border: 1px solid rgba(20, 33, 45, 0.13);
-            border-radius: 999px;
-            background: #fff;
+        .publication-count {
             color: var(--muted);
-            font-size: 0.84rem;
-            font-weight: 760;
+            font-size: 0.88rem;
         }
 
         .paper-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-            counter-reset: papers;
+            margin: 0;
+            padding: 8px 0 0 2.65em;
+            border-top: 1px solid var(--line);
+            font-size: 0.98rem;
+            line-height: 1.6;
         }
 
         .paper {
-            position: relative;
-            display: grid;
-            grid-template-columns: 54px minmax(0, 1fr);
-            gap: 18px;
-            padding: 22px;
-            overflow: hidden;
+            padding: 5px 0 5px 0.35em;
+            overflow-wrap: anywhere;
         }
 
-        .paper::before {
-            counter-increment: papers;
-            content: counter(papers, decimal-leading-zero);
-            width: 42px;
-            height: 42px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 7px;
-            background: #edf5f3;
-            color: var(--navy);
-            font-size: 0.82rem;
-            font-weight: 900;
+        .paper::marker {
+            content: "[" counter(list-item) "] ";
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
         }
 
         .paper-title {
-            margin: 0;
             color: var(--ink);
-            font-size: 1.01rem;
-            font-weight: 800;
-            line-height: 1.42;
+            font-style: normal;
+            font-weight: 700;
         }
 
         .paper-title a {
-            color: inherit;
-            text-decoration-color: rgba(10, 106, 92, 0.35);
+            color: var(--blue);
             text-decoration-thickness: 1px;
-            text-underline-offset: 4px;
+            text-underline-offset: 3px;
         }
 
         .paper-title a:hover {
-            color: var(--green-dark);
-            text-decoration-color: currentColor;
+            color: var(--navy);
         }
 
-        .authors {
-            margin: 7px 0 0;
-            color: #465666;
-            font-size: 0.94rem;
-        }
-
-        .venue {
-            margin: 6px 0 0;
+        .paper-venue {
             color: var(--muted);
-            font-size: 0.92rem;
         }
 
-        .tag-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-top: 12px;
-        }
-
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            min-height: 24px;
-            padding: 0 8px;
-            border-radius: 999px;
-            background: #f1eadf;
-            color: #5d4930;
-            font-size: 0.76rem;
-            font-weight: 780;
-        }
-
-        .tag.accent {
-            background: rgba(189, 111, 74, 0.13);
-            color: #88442d;
-        }
-
-        .tag.role {
-            background: rgba(37, 95, 131, 0.12);
-            color: #1b4c6d;
+        .paper-role {
+            color: var(--blue);
+            font-size: 0.9em;
         }
 
         .highlight-name {
@@ -836,15 +780,14 @@
             .section-head,
             .overview-grid,
             .timeline,
-            .paper-list,
             .project-grid,
             .service-grid,
             .skill-grid {
                 grid-template-columns: 1fr;
             }
 
-            .paper {
-                grid-template-columns: 1fr;
+            .paper-list {
+                padding-inline-start: 2.3em;
             }
 
             .hero-stats {
@@ -871,7 +814,6 @@
             }
 
             .visitor-counter {
-                position: absolute;
                 top: 60px;
                 right: 12px;
                 width: 148px;
@@ -1035,19 +977,11 @@
 
     <section class="band" id="publications">
         <div class="wrap">
-            <div class="section-head">
-                <p class="kicker" data-i18n="pubKicker">Publications</p>
-                <div>
-                    <h2 data-i18n="pubTitle">Publications</h2>
-                    <p class="lead" data-i18n="pubLead">Sorted by Yu Xiong's position in the author list. Corresponding-author papers and papers where Yu Xiong is the first author excluding the advisor are marked inline.</p>
-                </div>
+            <div class="publications-head">
+                <h2 data-i18n="pubTitle">Publications</h2>
+                <span class="publication-count" id="publicationCount"></span>
             </div>
-            <div class="paper-toolbar">
-                <span data-i18n="pubSort">Sorted by author position</span>
-                <span data-i18n="pubRole">Role tags shown inline</span>
-                <span id="publicationCount"></span>
-            </div>
-            <div class="paper-list" id="publicationList"></div>
+            <ol class="paper-list" id="publicationList"></ol>
         </div>
     </section>
 
@@ -1154,11 +1088,7 @@
                 eduPhd: "Ph.D. student in Electronic Information, State Key Laboratory of Millimeter Waves, Southeast University.",
                 eduMaster: "M.S. in Information and Communication Engineering, Civil Aviation University of China. Ranked 1/44 and awarded the National Scholarship.",
                 eduBachelor: "B.E. in Electronic Information Engineering, Tianjin Chengjian University. GPA: 3.84/4.00, ranked 1/76, and awarded the National Scholarship.",
-                pubKicker: "Publications",
                 pubTitle: "Publications",
-                pubLead: "Sorted by Yu Xiong's position in the author list. Corresponding-author papers and papers where Yu Xiong is the first author excluding the advisor are marked inline.",
-                pubSort: "Sorted by author position",
-                pubRole: "Role tags shown inline",
                 pubCount: (count) => `${count} entries`,
                 projectsKicker: "Research",
                 projectsTitle: "Research Projects",
@@ -1183,21 +1113,10 @@
                 privacyText: "This site uses a random browser identifier for estimated visitor counts. Masked IP ranges, device type, browser, operating system and country code are visible only to the owner. Online IP/device details are cleared after 30 days and excluded from permanent Git backups. No precise location or full IP address is stored.",
                 adminLink: "Visitor Dashboard",
                 labels: {
-                    submitted: "Submitted",
-                    underReview: "Under review",
-                    inRevision: "In revision",
-                    inPreparation: "In preparation",
-                    published: "Published",
-                    accepted: "Accepted",
-                    preprint: "Preprint",
-                    new: "New",
-                    arxiv: "arXiv",
                     first: "First author",
                     cofirst: "Co-first author",
                     cofirstAdvisor: "First author excluding advisor",
-                    corresponding: "Corresponding author",
-                    chinese: "Chinese journal",
-                    international: "International"
+                    corresponding: "Corresponding author"
                 }
             },
             zh: {
@@ -1245,11 +1164,7 @@
                 eduPhd: "东南大学毫米波全国重点实验室，电子信息博士研究生。",
                 eduMaster: "中国民航大学信息与通信工程硕士研究生，专业排名 1/44，获国家奖学金。",
                 eduBachelor: "天津城建大学电子信息工程本科，GPA 3.84/4.00，专业排名 1/76，获国家奖学金。",
-                pubKicker: "科研成果",
                 pubTitle: "科研论文",
-                pubLead: "论文按照熊玉在作者列表中的位置排序。熊玉为通信作者或除导师外第一作者的论文已在标签中特别标注。",
-                pubSort: "按作者位置排序",
-                pubRole: "身份标签已标注",
                 pubCount: (count) => `共 ${count} 项`,
                 projectsKicker: "科研经历",
                 projectsTitle: "项目经历",
@@ -1274,21 +1189,10 @@
                 privacyText: "本站使用随机浏览器标识估算访问人数，仅站主登录后可查看脱敏 IP 网段、设备类型、浏览器、操作系统和国家／地区代码。在线 IP 与设备明细保留 30 天后自动清理，不写入长期 Git 备份，不保存完整 IP 或精确位置。",
                 adminLink: "访客后台",
                 labels: {
-                    submitted: "已投稿",
-                    underReview: "在审",
-                    inRevision: "返修中",
-                    inPreparation: "拟投稿",
-                    published: "已发表",
-                    accepted: "已录用",
-                    preprint: "预印本",
-                    new: "新增",
-                    arxiv: "arXiv",
                     first: "第一作者",
                     cofirst: "共同第一作者",
                     cofirstAdvisor: "除导师外第一作者",
-                    corresponding: "通信作者",
-                    chinese: "中文期刊",
-                    international: "英文/国际论文"
+                    corresponding: "通信作者"
                 }
             }
         };
@@ -1446,12 +1350,23 @@
                 position: 2
             },
             {
+                title: "Convergence Control and Validation of the Invariant Imbedding T-Matrix Method Based on Two Cross-Section Changes",
+                zhTitle: "基于双截面变化的不变嵌入T矩阵收敛控制与验证",
+                authors: ["J. Guo", "Y. Xiong", "Z. Wu", "Y. Zhu"],
+                zhAuthors: ["郭景瑞", "熊玉", "吴自华", "朱玥琪"],
+                venue: "Modern Radar, published online Nov. 16, 2026.",
+                zhVenue: "《现代雷达》，2026 年 11 月 16 日网络首发。",
+                url: "https://doi.org/10.16592/j.cnki.1004-7859.2026354",
+                tags: ["published", "corresponding", "chinese"],
+                position: 2
+            },
+            {
                 title: "Boundary-Conformal Integration for the Invariant-Imbedding T-Matrix Method: High-Order Convergence for Faceted Particles",
                 authors: ["Z. Wu", "Y. Xiong"],
-                venue: "Accepted by Modern Radar. Preprint: arXiv:2606.21063.",
-                zhVenue: "《现代雷达》已录用。预印本：arXiv:2606.21063。",
+                venue: "arXiv:2606.21063; under review.",
+                zhVenue: "arXiv:2606.21063；在审。",
                 url: "https://arxiv.org/abs/2606.21063",
-                tags: ["accepted", "arxiv", "chinese"],
+                tags: ["underReview", "arxiv", "international"],
                 position: 2
             },
             {
@@ -1510,8 +1425,8 @@
                 title: "Simulation of Rain Attenuation Echoes for Airborne Dual-Polarization Weather Radar Based on the T-Matrix Method",
                 zhTitle: "基于 T 矩阵的机载双极化气象雷达降雨衰减回波仿真",
                 authors: ["H. Li", "F. Zhang", "Y. Xiong"],
-                venue: "Fire Control Radar Technology.",
-                zhVenue: "《火控雷达技术》。",
+                venue: "Accepted by Fire Control Radar Technology.",
+                zhVenue: "《火控雷达技术》已录用。",
                 tags: ["accepted", "chinese"],
                 position: 3
             },
@@ -1784,6 +1699,7 @@
 
         function renderPublications(lang) {
             const labels = translations[lang].labels;
+            const roleTags = ["first", "cofirst", "cofirstAdvisor", "corresponding"];
             const list = document.getElementById("publicationList");
             list.innerHTML = publications
                 .slice()
@@ -1794,21 +1710,20 @@
                     const titleMarkup = paper.url
                         ? `<a href="${paper.url}" target="_blank" rel="noopener">${title}</a>`
                         : title;
-                    const authors = paper.authors
-                        .map((author, index) => index === paper.position - 1 ? `<span class="highlight-name">${author}</span>` : author)
-                        .join(", ");
-                    const tags = paper.tags
-                        .map((tag) => `<span class="tag ${tag === "new" ? "accent" : ""} ${["corresponding", "cofirstAdvisor", "cofirst"].includes(tag) ? "role" : ""}">${labels[tag] || tag}</span>`)
-                        .join("");
+                    const roles = roleTags.filter((tag) => paper.tags.includes(tag)).map((tag) => labels[tag]);
+                    const roleMarkup = roles.length
+                        ? (lang === "zh" ? `<span class="paper-role">（${roles.join("、")}）</span>` : ` <span class="paper-role">(${roles.join("; ")})</span>`)
+                        : "";
+                    const authorNames = lang === "zh" ? (paper.zhAuthors || paper.authors) : paper.authors;
+                    const authors = authorNames
+                        .map((author, index) => index === paper.position - 1
+                            ? `<strong class="highlight-name">${author}</strong>${roleMarkup}` : author)
+                        .join(lang === "zh" && paper.zhAuthors ? "、" : ", ");
+                    const separator = lang === "zh" ? "，" : ", ";
                     return `
-                        <article class="paper">
-                            <div>
-                                <p class="paper-title">${titleMarkup}</p>
-                                <p class="authors">${authors}</p>
-                                <p class="venue">${venue}</p>
-                                <div class="tag-row">${tags}</div>
-                            </div>
-                        </article>
+                        <li class="paper">
+                            <span class="paper-authors">${authors}</span>${separator}<cite class="paper-title">${titleMarkup}</cite>${separator}<span class="paper-venue">${venue}</span>
+                        </li>
                     `;
                 })
                 .join("");
