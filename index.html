@@ -921,7 +921,7 @@
                 <div class="sweep"></div>
                 <div class="hero-stats">
                     <div class="stat">
-                        <strong>26</strong>
+                        <strong id="heroPaperCount"></strong>
                         <span data-i18n="metricPapers">papers and manuscripts</span>
                     </div>
                     <div class="stat">
@@ -1159,7 +1159,7 @@
                 pubLead: "Sorted by Yu Xiong's position in the author list. Corresponding-author papers and papers where Yu Xiong is the first author excluding the advisor are marked inline.",
                 pubSort: "Sorted by author position",
                 pubRole: "Role tags shown inline",
-                pubCount: "26 entries",
+                pubCount: (count) => `${count} entries`,
                 projectsKicker: "Research",
                 projectsTitle: "Research Projects",
                 projectsLead: "Representative research and engineering experiences, including classified projects shown with the original confidential placeholders.",
@@ -1185,12 +1185,15 @@
                 labels: {
                     submitted: "Submitted",
                     underReview: "Under review",
+                    inRevision: "In revision",
+                    inPreparation: "In preparation",
                     published: "Published",
                     accepted: "Accepted",
                     preprint: "Preprint",
                     new: "New",
                     arxiv: "arXiv",
                     first: "First author",
+                    cofirst: "Co-first author",
                     cofirstAdvisor: "First author excluding advisor",
                     corresponding: "Corresponding author",
                     chinese: "Chinese journal",
@@ -1247,7 +1250,7 @@
                 pubLead: "论文按照熊玉在作者列表中的位置排序。熊玉为通信作者或除导师外第一作者的论文已在标签中特别标注。",
                 pubSort: "按作者位置排序",
                 pubRole: "身份标签已标注",
-                pubCount: "共 26 项",
+                pubCount: (count) => `共 ${count} 项`,
                 projectsKicker: "科研经历",
                 projectsTitle: "项目经历",
                 projectsLead: "覆盖仿真建模、信号处理、平台部署与工程验证的代表性经历，涉密项目保留原始 XXXX 占位表述。",
@@ -1273,12 +1276,15 @@
                 labels: {
                     submitted: "已投稿",
                     underReview: "在审",
+                    inRevision: "返修中",
+                    inPreparation: "拟投稿",
                     published: "已发表",
                     accepted: "已录用",
                     preprint: "预印本",
                     new: "新增",
                     arxiv: "arXiv",
                     first: "第一作者",
+                    cofirst: "共同第一作者",
                     cofirstAdvisor: "除导师外第一作者",
                     corresponding: "通信作者",
                     chinese: "中文期刊",
@@ -1289,63 +1295,109 @@
 
         const publications = [
             {
-                title: "MR2S: Integrated RFI Suppression and SAR Imaging via Masked RAW-RC Sparsity",
-                authors: ["Y. Xiong", "Y. Huang", "K. Deng", "Y. Mao", "J. Li", "X. Chen", "S. Gu"],
-                venue: "IEEE Transactions on Geoscience and Remote Sensing.",
-                tags: ["first", "international"],
-                position: 1
-            },
-            {
-                title: "A RFI Suppression and Imaging Approach on Spaceborne SAR via Echo-Image Domain Filtering",
-                authors: ["Y. Xiong", "Y. Huang", "Y. Mao", "J. Li", "K. Deng", "X. Chen", "S. Gu"],
-                venue: "Submitted to IEEE Transactions on Geoscience and Remote Sensing.",
-                tags: ["submitted", "first", "international"],
-                position: 1
-            },
-            {
-                title: "TransitionMatrices.jl: A High-Efficiency Open-Source Julia Framework for Electromagnetic Scattering and Polarimetric Remote Sensing of Nonspherical Atmospheric Particles",
+                title: "TransitionMatrices.jl: An Open-Source IITM-Based Framework for Electromagnetic Scattering Simulation of Nonspherical Atmospheric Particles and Remote-Sensing Forward Modeling",
                 authors: ["Y. Xiong", "Z. Wu"],
-                venue: "SSRN preprint, 2025.",
-                zhVenue: "SSRN 预印本，2025。",
-                url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5335549",
-                tags: ["preprint", "first", "corresponding", "international"],
+                venue: "Computer Physics Communications, vol. 330 (Jan. 2027), Art. no. 110439. Published online Sep. 28, 2026.",
+                zhVenue: "Computer Physics Communications，330 卷（2027 年 1 月刊），文章号 110439，2026 年 9 月 28 日在线发表。",
+                url: "https://doi.org/10.1016/j.cpc.2026.110439",
+                tags: ["published", "cofirst", "international"],
+                position: 1
+            },
+            {
+                title: "Fast Fourier Azimuthal Spectral Assembly for Invariant-Imbedding T-Matrix Simulations of Inhomogeneous Atmospheric Particles",
+                authors: ["Y. Xiong", "Z. Wu", "J. Guo"],
+                venue: "IEEE Geoscience and Remote Sensing Letters, vol. 23, 2026, Art. no. 1002705.",
+                zhVenue: "IEEE Geoscience and Remote Sensing Letters，2026 年，23 卷，文章号 1002705。",
+                url: "https://doi.org/10.1109/LGRS.2026.3732243",
+                tags: ["published", "first", "international"],
+                position: 1
+            },
+            {
+                title: "Echo-Image Domain Filtering for Integrated SAR Imaging and RFI Suppression",
+                authors: ["Y. Xiong", "K. Deng", "Y. Mao", "J. Li", "X. Chen", "S. Gu", "Y. Huang"],
+                venue: "2026 IEEE SENSORS Conference. Accepted for poster presentation on Aug. 25, 2026.",
+                zhVenue: "2026 IEEE SENSORS 会议，2026 年 8 月 25 日录用为海报报告。",
+                url: "https://epapers2.org/sensors2026/ESR/paper_details.php?paper_id=8291",
+                tags: ["accepted", "first", "international"],
                 position: 1
             },
             {
                 title: "Mask-Guided RAW-RC Coupling for Integrated SAR Imaging and RFI Suppression",
                 authors: ["Y. Xiong", "K. Deng", "Y. Mao", "J. Li", "X. Chen", "S. Gu", "Y. Huang"],
-                venue: "Submitted to CIE International Conference on Radar.",
-                tags: ["submitted", "first", "international"],
+                venue: "2026 CIE International Conference on Radar (Radar 2026). Accepted Aug. 13, 2026.",
+                zhVenue: "2026 CIE 国际雷达会议（Radar 2026），2026 年 8 月 13 日录用。",
+                tags: ["accepted", "first", "international"],
+                position: 1
+            },
+            {
+                title: "MR²S: Integrated RFI Suppression and SAR Imaging via Masked RAW-RC Sparsity",
+                authors: ["Y. Xiong", "Y. Huang", "K. Deng", "Y. Mao", "J. Li", "X. Chen", "S. Gu"],
+                venue: "IEEE Transactions on Geoscience and Remote Sensing (TGRS). Under review after revision.",
+                zhVenue: "IEEE Transactions on Geoscience and Remote Sensing（TGRS），返修后在审。",
+                tags: ["underReview", "first", "international"],
+                position: 1
+            },
+            {
+                title: "A RFI Suppression and Imaging Approach on Spaceborne SAR via Echo-Image Domain Filtering",
+                authors: ["Y. Xiong", "Y. Huang", "Y. Mao", "J. Li", "K. Deng", "X. Chen", "S. Gu"],
+                venue: "IEEE Transactions on Aerospace and Electronic Systems (TAES). In revision.",
+                zhVenue: "IEEE Transactions on Aerospace and Electronic Systems（TAES），返修中。",
+                tags: ["inRevision", "first", "international"],
                 position: 1
             },
             {
                 title: "Error-Propagation-Guided Budget-Aware Adaptive Discretization for IITM Simulations of Inhomogeneous Hydrometeors",
                 authors: ["Y. Xiong", "Y. Huang", "S. Gu", "Z. Wu"],
                 venue: "Submitted to Electromagnetic Science.",
+                zhVenue: "已投稿至 Electromagnetic Science。",
                 tags: ["submitted", "first", "international"],
                 position: 1
             },
             {
                 title: "Imaging Operator-Aware SAR Image Restoration Method Based on Focus-Defocus Contrast Regularization",
-                authors: ["Y. Xiong", "Y. Huang", "Y. Chen", "Y. Mao", "K. Deng", "S. Gu"],
+                authors: ["Y. Xiong", "Y. Huang", "Y. Mao", "Y. Chen", "K. Deng", "S. Gu", "B. Xi"],
                 venue: "Under review at IEEE Transactions on Image Processing (TIP).",
                 zhVenue: "IEEE Transactions on Image Processing (TIP) 在审。",
                 tags: ["underReview", "first", "international"],
                 position: 1
             },
             {
-                title: "Fast Fourier Azimuthal Spectral Assembly for Invariant-Imbedding T-Matrix Simulations of Inhomogeneous Atmospheric Particles",
-                authors: ["Y. Xiong", "Z. Wu", "J. Guo"],
-                venue: "IEEE Geoscience and Remote Sensing Letters, published online Sep. 9, 2026.",
-                zhVenue: "IEEE Geoscience and Remote Sensing Letters，2026 年 9 月 9 日在线发表。",
-                url: "https://ieeexplore.ieee.org/document/11684798",
-                tags: ["published", "first", "international"],
+                title: "Continuous Boundary Shape Derivatives for the Invariant Imbedding T-Matrix and Electromagnetic Shape Analysis",
+                authors: ["Y. Xiong", "Y. Huang", "Z. Wu", "S. Gu", "Y. Mao"],
+                venue: "Under review at IEEE Transactions on Antennas and Propagation (TAP).",
+                zhVenue: "IEEE Transactions on Antennas and Propagation（TAP）在审。",
+                tags: ["underReview", "first", "international"],
+                position: 1
+            },
+            {
+                title: "An Integrated Dual-Polarization SAR Imaging and RFI Suppression Method Based on Adaptive Cross-Polarization Coherence",
+                authors: ["Y. Xiong", "Y. Huang", "Y. Mao", "J. Li", "K. Deng", "S. Gu"],
+                venue: "Under review at IEEE Transactions on Geoscience and Remote Sensing (TGRS).",
+                zhVenue: "IEEE Transactions on Geoscience and Remote Sensing（TGRS）在审。",
+                tags: ["underReview", "first", "international"],
+                position: 1
+            },
+            {
+                title: "Imaging-Operator-Aware SAR RFI Suppression via Focus-Defocus Contrast Regularization",
+                authors: ["Y. Xiong", "Y. Mao", "Y. Chen", "K. Deng", "S. Gu", "X. Guan", "J. Li", "Y. Huang"],
+                venue: "Under review at the 2027 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP).",
+                zhVenue: "2027 IEEE 国际声学、语音与信号处理会议（ICASSP）在审。",
+                tags: ["underReview", "first", "international"],
+                position: 1
+            },
+            {
+                title: "Computational Microphysics Defines Physical Validity in Polarimetric Weather Radar Observations",
+                authors: ["Y. Xiong et al."],
+                venue: "Manuscript in preparation. Not yet submitted.",
+                zhVenue: "论文准备中，尚未投稿。",
+                tags: ["inPreparation", "first"],
                 position: 1
             },
             {
                 title: "Simulation of Complex Meteorological Target Echoes for Airborne Dual-Polarization Weather Radar Based on Invariant Imbedding T-Matrix",
                 authors: ["H. Li", "Y. Xiong", "Y. Chen"],
-                venue: "IEEE Transactions on Geoscience and Remote Sensing, vol. 62, pp. 1-17, 2024, Art no. 5105817.",
+                venue: "IEEE Transactions on Geoscience and Remote Sensing, vol. 62, pp. 1-17, 2024, Art. no. 5105817.",
+                url: "https://doi.org/10.1109/TGRS.2024.3396087",
                 tags: ["published", "cofirstAdvisor", "international"],
                 position: 2
             },
@@ -1360,8 +1412,17 @@
             {
                 title: "Automotive SAR Image Quality Enhancement via Autofocus and L1 Regularization",
                 authors: ["K. Deng", "Y. Xiong", "Y. Mao", "J. Li", "Z. Chen", "Y. Huang"],
-                venue: "Submitted to CIE International Conference on Radar.",
-                tags: ["submitted", "international"],
+                venue: "2026 CIE International Conference on Radar (Radar 2026). Accepted Aug. 13, 2026.",
+                zhVenue: "2026 CIE 国际雷达会议（Radar 2026），2026 年 8 月 13 日录用。",
+                tags: ["accepted", "international"],
+                position: 2
+            },
+            {
+                title: "Rényi-Entropy-Regularized Enhanced Imaging for Automotive Synthetic Aperture Radar",
+                authors: ["K. Deng", "Y. Xiong", "Y. Mao", "J. Li", "Y. Huang"],
+                venue: "2026 18th International Conference on Signal Processing Systems (ICSPS). Accepted Sep. 3, 2026.",
+                zhVenue: "2026 第 18 届国际信号处理系统会议（ICSPS），2026 年 9 月 3 日录用。",
+                tags: ["accepted", "international"],
                 position: 2
             },
             {
@@ -1389,6 +1450,7 @@
                 authors: ["Z. Wu", "Y. Xiong"],
                 venue: "arXiv:2606.21063; under review.",
                 zhVenue: "arXiv:2606.21063；在审。",
+                url: "https://arxiv.org/abs/2606.21063",
                 tags: ["underReview", "arxiv", "international"],
                 position: 2
             },
@@ -1402,20 +1464,37 @@
                 position: 2
             },
             {
-                title: "CISRNet: An End-to-End Complex-Valued Interference-Robust SAR Ship Recognition Network",
-                authors: ["Z. Li", "Y. Mao", "Y. Xiong", "J. Li", "Y. Huang"],
-                venue: "Manuscript / conference paper information to be updated.",
-                zhVenue: "论文状态/会议期刊信息待补充。",
-                tags: ["new", "international"],
-                position: 3
-            },
-            {
                 title: "Monte Carlo Simulation-Based Echo Modeling of Inhomogeneous Ice-Phase Precipitation Particles for Airborne Dual-Polarization Weather Radar",
                 authors: ["H. Li", "B. Zhang", "Y. Xiong", "R. Liang", "Z. Wu", "M. Jin"],
                 venue: "IEEE Transactions on Geoscience and Remote Sensing, published online Apr. 20, 2026.",
                 zhVenue: "IEEE Transactions on Geoscience and Remote Sensing，2026 年 4 月 20 日在线发表。",
                 url: "https://ieeexplore.ieee.org/document/11488260",
                 tags: ["published", "corresponding", "international"],
+                position: 3
+            },
+            {
+                title: "Calculation of Electromagnetic Scattering from Three-Dimensional Koch Snowflake Particles Using IITM",
+                authors: ["K. Fan", "T. Jiang", "Y. Xiong", "L. Ding", "Y. Liu", "J. Guo"],
+                venue: "2026 International Conference on Mechatronic Engineering and Artificial Intelligence (MEAI), pp. 77-82.",
+                zhVenue: "2026 机械电子工程与人工智能国际会议（MEAI），第 77-82 页。",
+                url: "https://doi.org/10.1109/MEAI71957.2026.11795317",
+                tags: ["published", "international"],
+                position: 3
+            },
+            {
+                title: "CISRNet: An End-to-End Complex-Valued Interference-Robust SAR Ship Recognition Network",
+                authors: ["Z. Li", "Y. Mao", "Y. Xiong", "J. Li", "Y. Huang"],
+                venue: "2026 CIE International Conference on Radar (Radar 2026). Accepted Aug. 13, 2026.",
+                zhVenue: "2026 CIE 国际雷达会议（Radar 2026），2026 年 8 月 13 日录用。",
+                tags: ["accepted", "international"],
+                position: 3
+            },
+            {
+                title: "A Matched-Domain RFI Mitigation Method for Spaceborne SAR",
+                authors: ["S. Gu", "X. Chen", "Y. Xiong", "J. Chen", "X. Guan", "K. Deng", "Y. Huang"],
+                venue: "2026 18th International Conference on Signal Processing Systems (ICSPS). Accepted Sep. 10, 2026.",
+                zhVenue: "2026 第 18 届国际信号处理系统会议（ICSPS），2026 年 9 月 10 日录用。",
+                tags: ["accepted", "international"],
                 position: 3
             },
             {
@@ -1698,7 +1777,8 @@
                 const key = node.getAttribute("data-i18n-html");
                 if (t[key]) node.innerHTML = t[key];
             });
-            document.getElementById("publicationCount").textContent = t.pubCount;
+            document.getElementById("heroPaperCount").textContent = publications.length;
+            document.getElementById("publicationCount").textContent = t.pubCount(publications.length);
             renderVisitorCounter();
         }
 
@@ -1709,16 +1789,16 @@
                 .slice()
                 .sort((a, b) => a.position - b.position)
                 .map((paper) => {
-                    const title = lang === "zh" ? (paper.zhTitle || paper.title) : paper.title;
+                    const title = lang === "zh" ? (paper.zhTitle || paper.title) : (paper.enTitle || paper.title);
                     const venue = lang === "zh" ? (paper.zhVenue || paper.venue) : paper.venue;
                     const titleMarkup = paper.url
                         ? `<a href="${paper.url}" target="_blank" rel="noopener">${title}</a>`
                         : title;
                     const authors = paper.authors
-                        .map((author) => author === "Y. Xiong" ? `<span class="highlight-name">${author}</span>` : author)
+                        .map((author, index) => index === paper.position - 1 ? `<span class="highlight-name">${author}</span>` : author)
                         .join(", ");
                     const tags = paper.tags
-                        .map((tag) => `<span class="tag ${tag === "new" ? "accent" : ""} ${tag === "corresponding" || tag === "cofirstAdvisor" ? "role" : ""}">${labels[tag] || tag}</span>`)
+                        .map((tag) => `<span class="tag ${tag === "new" ? "accent" : ""} ${["corresponding", "cofirstAdvisor", "cofirst"].includes(tag) ? "role" : ""}">${labels[tag] || tag}</span>`)
                         .join("");
                     return `
                         <article class="paper">

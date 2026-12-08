@@ -37,6 +37,33 @@ function page({ api = "", cached, fetchImpl, storageBlocked = false, legacyCrypt
     return { node, requests, storage, context };
 }
 
+test("publication counts, author order and roles stay consistent when switching languages", async () => {
+    const result = page({ fetchImpl: async () => ({ ok: false }) });
+    const papers = Array.from(vm.runInContext("publications", result.context));
+    const sorted = papers.slice().sort((a, b) => a.position - b.position);
+    await flush();
+
+    assert.equal(new Set(papers.map((paper) => paper.title)).size, papers.length);
+    for (const paper of papers) {
+        assert.match(paper.authors[paper.position - 1], /^Y\. Xiong(?: et al\.)?$/);
+    }
+    assert.equal(result.node("heroPaperCount").textContent, papers.length);
+    assert.equal(result.node("publicationCount").textContent, `${papers.length} entries`);
+    const english = result.node("publicationList").innerHTML;
+    const titles = Array.from(english.matchAll(/<p class="paper-title">(?:<a [^>]*>)?([^<]+)/g), (match) => match[1]);
+    assert.deepEqual(titles, sorted.map((paper) => paper.enTitle || paper.title));
+    assert.match(english, /Co-first author/);
+    assert.match(english, /Corresponding author/);
+
+    vm.runInContext('setLanguage("zh")', result.context);
+    assert.equal(result.node("publicationCount").textContent, `共 ${papers.length} 项`);
+    const chinese = result.node("publicationList").innerHTML;
+    assert.match(chinese, /共同第一作者/);
+    assert.match(chinese, /通信作者/);
+    assert.match(chinese, /除导师外第一作者/);
+    assert.match(chinese, /基于 Fourier-MLP/);
+});
+
 test("owned totals include history once; retries reuse identifiers and language does not recount", async () => {
     let failed = true;
     const result = page({ api: "https://counter.example", fetchImpl: async () => {
