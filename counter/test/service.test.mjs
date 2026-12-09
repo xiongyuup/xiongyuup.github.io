@@ -29,7 +29,7 @@ test("academic service lists only the six confirmed venues, with full names and 
 
 test("academic service navigation and section labels are available in both languages", () => {
     const script = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
-    const translations = script.match(/const translations = ([\s\S]*?);\s*const publications/)[1];
+    const translations = script.match(/const translations = ([\s\S]*?^        });/m)[1];
     const labels = vm.runInNewContext(`(${translations})`);
     const keys = ["navService", ...[...section.matchAll(/data-i18n="([^"]+)"/g)].map((match) => match[1])];
     for (const lang of ["en", "zh"]) {

@@ -75,6 +75,40 @@ test("publication counts, author order and roles stay consistent when switching 
     assert.doesNotMatch(highOrder, /现代雷达/);
 });
 
+test("journal metrics show all Q1 categories or one best category without mixing systems", async () => {
+    const result = page({ fetchImpl: async () => ({ ok: false }) });
+    const getPaper = (title) => result.node("publicationList").innerHTML
+        .split("</li>").find((item) => item.includes(title));
+    const quartiles = (paper) => Array.from(paper.matchAll(/class="journal-quartile q([1-4])"/g), (match) => match[1]);
+    await flush();
+
+    const cpc = getPaper("TransitionMatrices.jl:");
+    assert.match(cpc, /IF 3\.9/);
+    assert.match(cpc, /Mathematical Physics/);
+    assert.deepEqual(quartiles(cpc), ["1"]);
+    assert.doesNotMatch(cpc, /Interdisciplinary Applications/);
+
+    const tgrs = getPaper("Simulation of Complex Meteorological Target Echoes");
+    assert.match(tgrs, /IF 9\.4/);
+    assert.deepEqual(quartiles(tgrs), ["1", "1", "1", "1"]);
+    const trs = getPaper("Simulation of Precipitation Echoes From Airborne");
+    assert.match(trs, /IF 3\.5/);
+    assert.match(trs, /Electrical & Electronic Engineering/);
+    assert.deepEqual(quartiles(trs), ["2"]);
+    assert.doesNotMatch(trs, /class="journal-category">Remote Sensing/);
+
+    const modernRadar = getPaper("2026354");
+    assert.match(modernRadar, /CNKI composite IF 1\.475/);
+    assert.deepEqual(quartiles(modernRadar), []);
+    assert.match(getPaper("Error-Propagation-Guided"), /JCR IF not verified/);
+    assert.doesNotMatch(getPaper("Echo-Image Domain Filtering for Integrated SAR Imaging"), /journal-metrics/);
+    assert.doesNotMatch(getPaper("High-Order Convergence for Faceted Particles"), /journal-metrics/);
+
+    vm.runInContext('setLanguage("zh")', result.context);
+    assert.match(getPaper("TransitionMatrices.jl:"), /数学物理/);
+    assert.match(getPaper("2026354"), /知网复合影响因子 1\.475/);
+});
+
 test("owned totals include history once; retries reuse identifiers and language does not recount", async () => {
     let failed = true;
     const result = page({ api: "https://counter.example", fetchImpl: async () => {
