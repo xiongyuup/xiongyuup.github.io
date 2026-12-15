@@ -243,11 +243,120 @@
         }
 
         .collaboration-title {
+            min-width: 0;
             margin: 0;
             color: #fff;
             font-size: 2.5rem;
             line-height: 1.15;
             text-wrap: balance;
+            overflow-wrap: anywhere;
+        }
+
+        .collaboration-heading {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .collaboration-marquee,
+        .collaboration-toggle,
+        .collaboration-toggle .play-icon {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .collaboration-heading.is-animated .collaboration-title {
+                position: relative;
+                flex: 1;
+                overflow: hidden;
+                mask-image: linear-gradient(to right, #000 calc(100% - 12px), transparent);
+            }
+
+            .collaboration-heading.is-animated .collaboration-title-text {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
+            .collaboration-heading.is-animated .collaboration-marquee {
+                display: flex;
+                width: max-content;
+                min-width: 200%;
+                animation: collaboration-scroll 19s linear 1s infinite;
+            }
+
+            .collaboration-marquee span {
+                flex: 1 0 auto;
+                padding-inline-end: 2em;
+                white-space: nowrap;
+                color: #bdeee4;
+            }
+
+            @supports (background-clip: text) or (-webkit-background-clip: text) {
+                .collaboration-marquee span {
+                    color: transparent;
+                    background-image: linear-gradient(100deg, #bdeee4, #ffe0a1, #dcc8fc, #bdeee4, #ffe0a1);
+                    background-size: 220% 100%;
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    animation: collaboration-color 9s ease-in-out infinite alternate;
+                }
+            }
+
+            .collaboration-toggle:not([hidden]) {
+                display: grid;
+                place-items: center;
+                flex: 0 0 44px;
+                width: 44px;
+                height: 44px;
+                padding: 0;
+                border: 0;
+                border-radius: 6px;
+                background: transparent;
+                color: #d8eee9;
+                cursor: pointer;
+            }
+
+            .collaboration-toggle:hover,
+            .collaboration-toggle:focus-visible {
+                background: rgba(255, 255, 255, 0.12);
+            }
+
+            .collaboration-heading[data-paused="true"] .collaboration-title {
+                mask-image: none;
+            }
+
+            .collaboration-heading[data-paused="true"] .collaboration-title-text {
+                position: static;
+                width: auto;
+                height: auto;
+                overflow: visible;
+                clip-path: none;
+                white-space: normal;
+            }
+
+            .collaboration-heading[data-paused="true"] .collaboration-marquee {
+                display: none;
+            }
+
+            .collaboration-heading[data-paused="true"] .pause-icon {
+                display: none;
+            }
+
+            .collaboration-heading[data-paused="true"] .play-icon {
+                display: block;
+            }
+        }
+
+        @keyframes collaboration-scroll {
+            to { transform: translateX(-50%); }
+        }
+
+        @keyframes collaboration-color {
+            to { background-position: 100% 50%; }
         }
 
         .collaboration-summary,
@@ -948,7 +1057,19 @@
             <div>
                 <section class="hero-collaboration" aria-labelledby="collaborationTitle">
                     <p class="collaboration-status" data-i18n="collaborationStatus">Research collaboration · In progress</p>
-                    <h2 class="collaboration-title" id="collaborationTitle" data-i18n="collaborationTitle">Electromagnetic Scattering from Complex Targets</h2>
+                    <div class="collaboration-heading">
+                        <h2 class="collaboration-title" id="collaborationTitle">
+                            <span class="collaboration-title-text" data-i18n="collaborationTitle">Electromagnetic Scattering from Complex Targets</span>
+                            <span class="collaboration-marquee" aria-hidden="true">
+                                <span data-i18n="collaborationTitle">Electromagnetic Scattering from Complex Targets</span>
+                                <span data-i18n="collaborationTitle">Electromagnetic Scattering from Complex Targets</span>
+                            </span>
+                        </h2>
+                        <button class="collaboration-toggle" id="collaborationToggle" type="button" aria-label="Pause scrolling title" title="Pause scrolling title" aria-controls="collaborationTitle" hidden>
+                            <svg class="pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                            <svg class="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 12 7-12 7z"/></svg>
+                        </button>
+                    </div>
                     <p class="collaboration-summary" data-i18n="collaborationSummary">I am working with Dr. Zihua Wu at Peking University to find more accurate and efficient ways to compute how electromagnetic waves scatter from complex targets.</p>
                     <p class="collaboration-release" data-i18n="collaborationRelease">We plan to release code and arXiv preprints as the work progresses.</p>
                 </section>
@@ -1153,6 +1274,8 @@
                 heroName: "Yu Xiong / 熊玉",
                 collaborationStatus: "Research collaboration · In progress",
                 collaborationTitle: "Electromagnetic Scattering from Complex Targets",
+                collaborationPause: "Pause scrolling title",
+                collaborationPlay: "Resume scrolling title",
                 collaborationSummary: "I am working with Dr. Zihua Wu at Peking University to find more accurate and efficient ways to compute how electromagnetic waves scatter from complex targets.",
                 collaborationRelease: "We plan to release code and arXiv preprints as the work progresses.",
                 heroEyebrow: "Radar Remote Sensing | SAR Imaging | Electromagnetic Scattering",
@@ -1236,6 +1359,8 @@
                 heroName: "熊玉",
                 collaborationStatus: "合作研究 · 进行中",
                 collaborationTitle: "复杂目标的电磁散射计算",
+                collaborationPause: "暂停标题滚动",
+                collaborationPlay: "继续标题滚动",
                 collaborationSummary: "我正与北京大学吴自华博士合作，探索如何更准确、高效地计算电磁波被复杂目标散射的过程。",
                 collaborationRelease: "相关代码与 arXiv 预印本将随研究进展陆续发布。",
                 heroEyebrow: "雷达遥感 | SAR 成像 | 电磁散射",
@@ -1854,6 +1979,7 @@
             document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
             document.title = t.title;
             document.getElementById("languageToggle").textContent = t.toggle;
+            updateCollaborationToggle();
             document.querySelectorAll("[data-i18n]").forEach((node) => {
                 const key = node.getAttribute("data-i18n");
                 if (t[key]) node.textContent = t[key];
@@ -1947,6 +2073,28 @@
         document.getElementById("languageToggle").addEventListener("click", () => {
             setLanguage(currentLang === "en" ? "zh" : "en");
         });
+
+        function updateCollaborationToggle() {
+            const button = document.querySelector("#collaborationToggle");
+            if (!button) return;
+            const paused = button.parentElement.dataset.paused === "true";
+            const t = translations[currentLang];
+            const label = paused ? t.collaborationPlay : t.collaborationPause;
+            button.setAttribute("aria-label", label);
+            button.title = label;
+        }
+
+        function initCollaborationTitle() {
+            const button = document.querySelector("#collaborationToggle");
+            if (!button) return;
+            const heading = button.parentElement;
+            button.addEventListener("click", () => {
+                heading.dataset.paused = String(heading.dataset.paused !== "true");
+                updateCollaborationToggle();
+            });
+            heading.classList.add("is-animated");
+            button.hidden = false;
+        }
 
         function initCursorEffect() {
             const layer = document.querySelector(".cursor-fx");
@@ -2141,6 +2289,7 @@
             if (["error", "snapshot"].includes(visitorState)) initVisitorCounter();
         });
         setLanguage("en");
+        initCollaborationTitle();
         initCursorEffect();
         initVisitorCounter();
     </script>
