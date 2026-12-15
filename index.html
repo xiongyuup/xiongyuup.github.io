@@ -229,6 +229,41 @@
             align-items: center;
         }
 
+        .hero-collaboration {
+            margin: 0 0 32px;
+            padding-inline-start: 18px;
+            border-inline-start: 3px solid #b8e7dc;
+        }
+
+        .collaboration-status {
+            margin: 0 0 7px;
+            color: #b8e7dc;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .collaboration-title {
+            margin: 0;
+            color: #fff;
+            font-size: 2.5rem;
+            line-height: 1.15;
+            text-wrap: balance;
+        }
+
+        .collaboration-summary,
+        .collaboration-release {
+            max-width: 65ch;
+            margin: 10px 0 0;
+            color: #e1edf0;
+            font-size: 1.03rem;
+            line-height: 1.55;
+        }
+
+        .collaboration-release {
+            color: #b8e7dc;
+            font-weight: 750;
+        }
+
         .eyebrow {
             margin: 0 0 18px;
             color: #b8e7dc;
@@ -241,14 +276,14 @@
         h1 {
             margin: 0;
             color: #fff;
-            font-size: clamp(4rem, 8vw, 8.6rem);
-            line-height: 0.85;
+            font-size: 4.5rem;
+            line-height: 1;
             letter-spacing: 0;
         }
 
         .hero-summary {
             max-width: 820px;
-            margin: 30px 0 0;
+            margin: 16px 0 0;
             color: rgba(255,255,255,0.82);
             font-size: clamp(1.04rem, 1.75vw, 1.34rem);
         }
@@ -257,7 +292,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 34px;
+            margin-top: 24px;
         }
 
         .btn {
@@ -783,7 +818,8 @@
 
         @media (max-width: 1180px) {
             .hero-inner {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+                padding-top: 180px;
             }
 
             .hero-panel {
@@ -817,10 +853,25 @@
 
             .hero-inner {
                 padding-top: 190px;
+                gap: 28px;
+            }
+
+            .hero-collaboration {
+                margin-bottom: 24px;
+                padding-inline-start: 12px;
+            }
+
+            .collaboration-title {
+                font-size: 1.75rem;
+            }
+
+            .collaboration-summary,
+            .collaboration-release {
+                font-size: 0.96rem;
             }
 
             h1 {
-                font-size: clamp(3.2rem, 18vw, 5rem);
+                font-size: 2.75rem;
             }
 
             .section-head,
@@ -895,6 +946,12 @@
     <section class="hero" id="top">
         <div class="hero-inner">
             <div>
+                <section class="hero-collaboration" aria-labelledby="collaborationTitle">
+                    <p class="collaboration-status" data-i18n="collaborationStatus">Research collaboration · In progress</p>
+                    <h2 class="collaboration-title" id="collaborationTitle" data-i18n="collaborationTitle">Electromagnetic Scattering from Complex Targets</h2>
+                    <p class="collaboration-summary" data-i18n="collaborationSummary">I am working with Dr. Zihua Wu at Peking University to find more accurate and efficient ways to compute how electromagnetic waves scatter from complex targets.</p>
+                    <p class="collaboration-release" data-i18n="collaborationRelease">We plan to release code and arXiv preprints as the work progresses.</p>
+                </section>
                 <p class="eyebrow" data-i18n="heroEyebrow">Radar Remote Sensing | SAR Imaging | Electromagnetic Scattering</p>
                 <h1 data-i18n="heroName">Yu Xiong</h1>
                 <p class="hero-summary" data-i18n="heroSummary">Ph.D. student at the State Key Laboratory of Millimeter Waves, Southeast University. My work focuses on SAR interference suppression and imaging, airborne weather radar echo simulation, and electromagnetic scattering modeling for complex meteorological targets.</p>
@@ -1094,6 +1151,10 @@
                 title: "Yu Xiong | Academic Homepage",
                 toggle: "中文",
                 heroName: "Yu Xiong / 熊玉",
+                collaborationStatus: "Research collaboration · In progress",
+                collaborationTitle: "Electromagnetic Scattering from Complex Targets",
+                collaborationSummary: "I am working with Dr. Zihua Wu at Peking University to find more accurate and efficient ways to compute how electromagnetic waves scatter from complex targets.",
+                collaborationRelease: "We plan to release code and arXiv preprints as the work progresses.",
                 heroEyebrow: "Radar Remote Sensing | SAR Imaging | Electromagnetic Scattering",
                 heroSummary: "Ph.D. student at the State Key Laboratory of Millimeter Waves, Southeast University. My work focuses on SAR interference suppression and imaging, airborne weather radar echo simulation, and electromagnetic scattering modeling for complex meteorological targets.",
                 heroPublications: "Publications",
@@ -1173,6 +1234,10 @@
                 title: "熊玉 | 学术主页",
                 toggle: "English",
                 heroName: "熊玉",
+                collaborationStatus: "合作研究 · 进行中",
+                collaborationTitle: "复杂目标的电磁散射计算",
+                collaborationSummary: "我正与北京大学吴自华博士合作，探索如何更准确、高效地计算电磁波被复杂目标散射的过程。",
+                collaborationRelease: "相关代码与 arXiv 预印本将随研究进展陆续发布。",
                 heroEyebrow: "雷达遥感 | SAR 成像 | 电磁散射",
                 heroSummary: "东南大学毫米波全国重点实验室电子信息博士研究生。研究方向包括 SAR 抗干扰成像、机载气象雷达回波仿真，以及复杂气象目标的电磁散射建模。",
                 heroPublications: "科研成果",
