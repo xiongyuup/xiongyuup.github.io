@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "algorithm": "aes-256-gcm",
+  "iv": "hIkjo6VH32tW0Pyu",
+  "tag": "qkp8SMU8CbjfmkRJwDzJDw==",
+  "sha256": "e094d0ee4369dd237f3ebb9faf8bffbfa71229f48f7b16c4ba556f6a3c02dd07",
+  "createdAt": "2026-12-31T23:48:29.732Z",
+  "totals": {
+    "uv": 22,
+    "pv": 98
+  }
+}
